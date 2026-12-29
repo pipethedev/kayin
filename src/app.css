@@ -1,0 +1,341 @@
+@import 'tailwindcss';
+
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource/gochi-hand/latin-400.css';
+
+@font-face {
+	font-family: 'DSEG7';
+	src: url('../node_modules/dseg/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff2') format('woff2');
+	font-display: block;
+}
+
+@theme {
+	/* friendly body, characterful headings, a marker for the sticky notes */
+	--font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', ui-sans-serif, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+	--font-hand: 'Gochi Hand', 'Bradley Hand', cursive;
+	--font-lcd: 'DSEG7', 'Geist Mono Variable', monospace;
+
+	/* daytime */
+	--color-page: #fafaf9;
+	--color-card: #ffffff;
+	--color-ink: #161616;
+	--color-body: #686868;
+	--color-faint: #a0a0a0;
+	--color-line: rgb(0 0 0 / 0.08);
+	--color-pen: #1f3fd1;
+	--color-stamp: #d6352b;
+
+	/* names the admin screens use */
+	--color-sheet: var(--color-card);
+	--color-paper: var(--color-page);
+	--color-soft: var(--color-body);
+	--color-muted: var(--color-faint);
+	--color-accent: var(--color-pen);
+
+	/* paper things keep their colours day and night */
+	--color-sticky: #ffe76a;
+	--color-blush: #ffc7d6;
+	--color-sky: #c9e2ff;
+	--color-mint: #c8efcf;
+
+	/* the sunset */
+	--color-teal: #1d6f7a;
+	--color-sea: #58a79b;
+	--color-gold: #f3c969;
+	--color-coral: #f08a4b;
+
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+	/* a box of crayons */
+	--crayon-red: #e8483f;
+	--crayon-orange: #f58a3c;
+	--crayon-yellow: #ffcf33;
+	--crayon-green: #3fae6a;
+	--crayon-blue: #2f6fe4;
+	--crayon-pink: #f277a8;
+	--ink-rgb: 0 0 0;
+	--shadow-rgb: 0 0 0;
+	color-scheme: light;
+}
+
+/* night: plain dark, like black sugar paper. the crayons do the colour */
+:root[data-theme='dark'] {
+	--color-page: #0e0e0f;
+	--color-card: #18181a;
+	--color-ink: #f3f3f1;
+	--color-body: #a3a3a3;
+	--color-faint: #6f6f6f;
+	--color-line: rgb(255 255 255 / 0.1);
+	--color-pen: #8fb0ff;
+	--color-stamp: #ff6b5e;
+	--ink-rgb: 243 243 241;
+	--crayon-blue: #6f9bff;
+	--crayon-green: #58c98a;
+	color-scheme: dark;
+}
+
+@layer base {
+	html {
+		background: var(--color-page);
+		color: var(--color-body);
+		font-family: var(--font-sans);
+		font-size: 15px;
+		line-height: 1.62;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+		transition:
+			background-color 500ms ease,
+			color 500ms ease;
+		scroll-behavior: smooth;
+		scroll-padding-top: 3rem;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		min-height: 100dvh;
+		overflow-x: clip;
+	}
+
+	::selection {
+		background: var(--color-sticky);
+		color: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-pen);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	button {
+		cursor: pointer;
+	}
+
+	h1,
+	h2 {
+		font-family: var(--font-display);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+/* Reveal on first view. Hidden state only applies once JS has booted. */
+.js [data-reveal] {
+	opacity: 0;
+	transform: translateY(6px);
+	transition:
+		opacity 500ms var(--ease-out),
+		transform 500ms var(--ease-out);
+	transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].in {
+	opacity: 1;
+	transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.js [data-reveal] {
+		transform: none;
+		transition: opacity 300ms ease;
+	}
+}
+
+.press {
+	transition: transform 160ms var(--ease-out);
+}
+.press:active {
+	transform: scale(0.97);
+}
+
+/* quiet underlined link, ink on hover */
+.link {
+	color: var(--color-ink);
+	text-decoration: underline;
+	text-decoration-color: rgb(var(--ink-rgb) / 0.22);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: text-decoration-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+	.link:hover {
+		text-decoration-color: var(--color-ink);
+	}
+}
+
+/* section label: small lowercase mono, the way a ledger column is headed */
+.label {
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	line-height: 1.5;
+	color: var(--color-faint);
+}
+
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+/* the admin's pen colour applies by day; night has its own gold */
+:root:not([data-theme='dark']) .site {
+	--color-pen: var(--pen-day, #1f3fd1);
+}
+
+/* paper grain over everything, barely there */
+.grain {
+	position: fixed;
+	inset: 0;
+	z-index: 70;
+	pointer-events: none;
+	opacity: 0.07;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] .grain {
+	mix-blend-mode: screen;
+	opacity: 0.05;
+	filter: invert(1);
+}
+
+/* a strip of masking tape holding paper down */
+.tape {
+	position: absolute;
+	z-index: 1;
+	width: 4.4rem;
+	height: 1.25rem;
+	background: linear-gradient(rgb(255 255 255 / 0.25), transparent 40%), rgb(244 225 160 / 0.78);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+	/* torn ends */
+	clip-path: polygon(0 12%, 3% 0, 6% 14%, 9% 2%, 12% 12%, 100% 0, 97% 16%, 100% 34%, 97% 52%, 100% 70%, 97% 88%, 100% 100%, 12% 100%, 9% 88%, 6% 100%, 3% 86%, 0 100%, 2% 66%, 0 44%);
+	pointer-events: none;
+}
+:root[data-theme='dark'] .tape {
+	background: linear-gradient(rgb(255 255 255 / 0.12), transparent 40%), rgb(214 196 136 / 0.7);
+}
+
+/* article typography: the public post and the editor's preview share this */
+.prose {
+	font-size: 1.1rem;
+	line-height: 1.75;
+	color: color-mix(in srgb, var(--color-ink) 82%, var(--color-page));
+}
+.prose > * + * {
+	margin-top: 1.35em;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+	margin-top: 2.2em;
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	color: var(--color-ink);
+}
+.prose h2 {
+	font-size: 1.6rem;
+}
+.prose h3 {
+	font-size: 1.3rem;
+}
+.prose strong {
+	font-weight: 600;
+	color: var(--color-ink);
+}
+.prose a {
+	color: var(--color-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--crayon-pink);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.3em;
+}
+.prose ul {
+	list-style: disc;
+}
+.prose ol {
+	list-style: decimal;
+}
+.prose li + li {
+	margin-top: 0.5em;
+}
+.prose li::marker {
+	color: var(--crayon-pink);
+}
+/* pull quotes are handwritten, with a crayon bar down the side */
+.prose blockquote {
+	position: relative;
+	padding-left: 1.3rem;
+	font-family: var(--font-hand);
+	font-size: 1.45rem;
+	line-height: 1.35;
+	color: var(--color-ink);
+}
+.prose blockquote::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.15em;
+	bottom: 0.15em;
+	width: 5px;
+	border-radius: 3px;
+	background: var(--crayon-yellow);
+	filter: url(#crayon);
+}
+.prose code {
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: rgb(var(--ink-rgb) / 0.07);
+	font-family: var(--font-mono);
+	font-size: 0.88em;
+}
+.prose pre {
+	padding: 1rem 1.1rem;
+	border-radius: 10px;
+	background: var(--color-card);
+	box-shadow: 0 0 0 1px var(--color-line);
+	overflow-x: auto;
+	line-height: 1.6;
+}
+.prose pre code {
+	padding: 0;
+	background: none;
+}
+.prose img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+	box-shadow:
+		0 0 0 6px var(--color-card),
+		0 0 0 7px var(--color-line),
+		0 14px 30px -16px rgb(var(--shadow-rgb) / 0.4);
+}
+.prose hr {
+	border: 0;
+	border-top: 2px dashed rgb(var(--ink-rgb) / 0.18);
+}
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95em;
+}
+.prose th,
+.prose td {
+	padding: 0.5em 0.7em;
+	border-bottom: 1px solid var(--color-line);
+	text-align: left;
+}
