@@ -40,6 +40,6 @@
 		"sanitize-html": "^2.18.2"
 	},
 	"engines": {
-		"node": ">=24"
+		"node": ">=22.12"
 	}
 }
