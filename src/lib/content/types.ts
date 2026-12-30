@@ -1,5 +1,4 @@
 export type NoteColor = 'sticky' | 'blush' | 'sky' | 'mint';
-export type MilestoneStatus = 'done' | 'next' | 'later';
 
 export interface Profile {
 	name: string;
@@ -18,24 +17,14 @@ export interface LinkItem {
 	url: string;
 }
 
-export interface Milestone {
-	label: string;
-	date: string;
-	note: string;
-	/** Word inked onto the ticket once it is done, e.g. PASSED. */
-	stamp: string;
-	status: MilestoneStatus;
-}
-
 export interface Principle {
 	title: string;
 	body: string;
 }
 
-export interface Project {
-	title: string;
-	meta: string;
-	description: string;
+/** Something she said on X, quoted here and linked to the original post. */
+export interface Said {
+	text: string;
 	url: string;
 }
 
@@ -64,15 +53,9 @@ export interface Content {
 	profile: Profile;
 	links: LinkItem[];
 	deskNotes: DeskNote[];
-	cfa: {
-		quote: string;
-		quoteSource: string;
-		milestones: Milestone[];
-		habits: string[];
-	};
 	principles: Principle[];
 	disclaimer: string;
-	projects: Project[];
+	said: Said[];
 	writing: {
 		intro: string;
 		posts: Post[];

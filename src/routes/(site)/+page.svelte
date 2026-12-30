@@ -1,13 +1,12 @@
 <script lang="ts">
 	import Calculator from '#lib/components/Calculator.svelte';
-	import Cfa from '#lib/components/Cfa.svelte';
 	import GutCheck from '#lib/components/GutCheck.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import Money from '#lib/components/Money.svelte';
 	import Proofs from '#lib/components/Proofs.svelte';
 	import Route from '#lib/components/Route.svelte';
 	import Section from '#lib/components/Section.svelte';
-	import Side from '#lib/components/Side.svelte';
+	import Said from '#lib/components/Said.svelte';
 	import PostList from '#lib/components/PostList.svelte';
 	import type { PageProps } from './$types';
 
@@ -18,7 +17,6 @@
 
 	// sunset, left to right
 	const teal = 'var(--crayon-blue)';
-	const sea = 'var(--crayon-green)';
 	const gold = 'var(--crayon-yellow)';
 	const coral = 'var(--crayon-orange)';
 	const red = 'var(--crayon-red)';
@@ -51,18 +49,6 @@
 		<Route from="anchor" to="wheat" />
 
 		<Section
-			id="cfa"
-			title="The CFA"
-			note="Three exams, taken one at a time, around a full-time job."
-			dot={sea}
-			doodle="crown"
-		>
-			<Cfa cfa={content.cfa} />
-		</Section>
-
-		<Route from="wheat" to="anchor" />
-
-		<Section
 			id="maths"
 			title="Maths I live by"
 			note="The treasure is in the maths. These are the numbers that changed how I handle money. Play with them."
@@ -78,7 +64,7 @@
 			</div>
 		</Section>
 
-		<Route from="anchor" to="compass" />
+		<Route from="wheat" to="compass" />
 
 		<Section id="money" title="What I believe" note="The short version, in words." dot={coral} doodle="star">
 			<Money principles={content.principles} disclaimer={content.disclaimer} />
@@ -86,8 +72,8 @@
 
 		<Route from="compass" to="palm" />
 
-		<Section id="side" title="On the side" note="Products, panels, the occasional consult." dot={red} doodle="spiral">
-			<Side projects={content.projects} />
+		<Section id="said" title="Stuff I’ve said" note="Out loud, on the internet. Tap one to read it on X." dot={red} doodle="spiral">
+			<Said said={content.said} />
 		</Section>
 
 	</main>

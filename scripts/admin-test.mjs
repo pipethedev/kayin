@@ -122,7 +122,7 @@ ok('restored original', true);
 
 
 await page.setViewportSize({ width: 390, height: 844 });
-await page.click('nav button:has-text("CFA journey")');
+await page.click('nav button:has-text("Money notes")');
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/admin-mobile.png` });
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

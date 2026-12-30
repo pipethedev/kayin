@@ -43,7 +43,12 @@
 	const mine = $derived(1_000_000 * Math.pow(1 + (market + alpha) / 100, horizon));
 </script>
 
-<p use:reveal class="label mb-4">every blue number drags. try to break one.</p>
+<p use:reveal class="hint">
+	<svg viewBox="0 0 44 20" fill="none" aria-hidden="true">
+		<path d="M2 10h40M2 10l7-6M2 10l7 6M42 10l-7-6M42 10l-7 6" />
+	</svg>
+	<span><b>Drag the blue numbers</b> left and right. Everything recalculates as you go.</span>
+</p>
 
 <div class="grid gap-3 sm:grid-cols-2">
 	<article use:reveal class="card">
@@ -146,6 +151,50 @@
 </div>
 
 <style>
+	/* the one instruction on this section: impossible to miss */
+	.hint {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin-bottom: 1.4rem;
+		padding: 0.75rem 1rem;
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--color-pen) 9%, transparent);
+		box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-pen) 35%, transparent);
+		font-family: var(--font-hand);
+		font-size: 1.3rem;
+		line-height: 1.25;
+		color: var(--color-ink);
+	}
+	.hint b {
+		font-weight: 400;
+		color: var(--color-pen);
+	}
+	.hint svg {
+		flex: none;
+		width: 2.6rem;
+		stroke: var(--color-pen);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		filter: url(#crayon);
+		animation: nudge 1.8s var(--ease-in-out) infinite;
+	}
+	@keyframes nudge {
+		0%,
+		100% {
+			transform: translateX(-3px);
+		}
+		50% {
+			transform: translateX(3px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hint svg {
+			animation: none;
+		}
+	}
+
 	.card {
 		display: flex;
 		flex-direction: column;

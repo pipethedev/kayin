@@ -189,7 +189,7 @@
 			<Scrub bind:value={rate} min={4} max={25} format={(n) => `${n}%`} label="Yearly return" travel={10} />
 			becomes
 			<span class="tabular font-medium">{naira(total)}</span>.
-			<span class="text-body">Drag the blue numbers.</span>
+			<span class="font-hand text-[1.15rem] whitespace-nowrap text-pen">← drag the blue numbers →</span>
 		</p>
 
 		<!-- loose things on the corner of the figure -->

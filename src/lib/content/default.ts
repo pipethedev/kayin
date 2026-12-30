@@ -29,42 +29,6 @@ export const defaultContent: Content = {
 		{ text: 'maths > vibes', color: 'sky' },
 		{ text: 'invest in yourself first.', color: 'blush' }
 	],
-	cfa: {
-		quote: 'When you’re born a Nigerian, education is not a choice, it is survival.',
-		quoteSource: 'The first line of my CFA scholarship essay',
-		milestones: [
-			{
-				label: 'Access Scholarship',
-				date: 'Sep 2025',
-				note: 'Awarded by CFA Institute.',
-				stamp: 'Awarded',
-				status: 'done'
-			},
-			{
-				label: 'Level I',
-				date: '2026',
-				note: 'First attempt, while working full-time.',
-				stamp: 'Passed',
-				status: 'done'
-			},
-			{ label: 'Level II', date: '2027', note: 'locked in.', stamp: 'Passed', status: 'next' },
-			{
-				label: 'Level III',
-				date: 'After that',
-				note: 'One exam at a time.',
-				stamp: 'Passed',
-				status: 'later'
-			}
-		],
-		habits: [
-			'rewrite every formula in my own words',
-			'lunch break = study break',
-			'calculator app on the commute',
-			'easy topics on tired weekdays. volume on weekends.',
-			'a plan beats a 4-hour target',
-			'delete twitter (for a while)'
-		]
-	},
 	principles: [
 		{
 			title: 'Invest in yourself first.',
@@ -93,25 +57,13 @@ export const defaultContent: Content = {
 	],
 	disclaimer:
 		'None of this is investment advice. Understand your exposures and decide for yourself.',
-	projects: [
-		{
-			title: 'Budget tracker',
-			meta: 'Digital product',
-			description: 'A simple budget tracker that has been downloaded thousands of times.',
-			url: ''
-		},
-		{
-			title: 'Naira Life',
-			meta: 'Panel',
-			description: 'Spoke about agency, leaving comfort zones and advocating for yourself.',
-			url: ''
-		},
-		{
-			title: 'Consulting',
-			meta: 'Occasional',
-			description: 'Helping teams think through digital investment products and distribution.',
-			url: ''
-		}
+	// Her five picks. The wording of each is pasted in from the admin.
+	said: [
+		{ text: '', url: 'https://x.com/oyinkanbadejo/status/2101363333316096180' },
+		{ text: '', url: 'https://x.com/oyinkanbadejo/status/2099963921402589344' },
+		{ text: '', url: 'https://x.com/oyinkanbadejo/status/2124437551922692455' },
+		{ text: '', url: 'https://x.com/oyinkanbadejo/status/2130331808386437350' },
+		{ text: '', url: 'https://x.com/oyinkanbadejo/status/2122072700533272884' }
 	],
 	writing: {
 		intro:

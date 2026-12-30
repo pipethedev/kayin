@@ -53,9 +53,8 @@
 		{ id: 'writing', label: 'Writing' },
 		{ id: 'profile', label: 'Home page' },
 		{ id: 'desk', label: 'Sticky notes' },
-		{ id: 'cfa', label: 'CFA journey' },
 		{ id: 'notes', label: 'Money notes' },
-		{ id: 'side', label: 'On the side' },
+		{ id: 'side', label: 'Stuff I’ve said' },
 		{ id: 'pages', label: 'About & contact' },
 		{ id: 'links', label: 'Links' }
 	] as const;
@@ -83,11 +82,6 @@
 		{ value: 'mint', label: 'Green' }
 	];
 
-	const statuses = [
-		{ value: 'done', label: 'Done' },
-		{ value: 'next', label: 'In progress' },
-		{ value: 'later', label: 'Later' }
-	];
 </script>
 
 <svelte:head>
@@ -198,29 +192,6 @@
 						{ key: 'color', label: 'Colour', type: 'select', options: colors }
 					]}
 				/>
-			{:else if tab === 'cfa'}
-				<h1 class="text-[1.6rem] font-medium tracking-[-0.02em] text-ink">CFA journey</h1>
-				<p class="mt-1 mb-7 text-soft">The quote, the timeline and the study rules.</p>
-				<div class="grid gap-4 sm:grid-cols-2">
-					<Field field={{ key: 'quote', label: 'Quote', type: 'textarea' }} bind:value={content.cfa.quote} />
-					<Field field={{ key: 'quoteSource', label: 'Where it is from', wide: true }} bind:value={content.cfa.quoteSource} />
-				</div>
-				<h2 class="mt-10 mb-3 text-[1.1rem] font-medium text-ink">Timeline</h2>
-				<ListEditor
-					bind:items={content.cfa.milestones}
-					noun="milestone"
-					title={(m) => m.label}
-					blank={() => ({ label: '', date: '', note: '', stamp: 'Passed', status: 'later' as const })}
-					fields={[
-						{ key: 'label', label: 'Milestone' },
-						{ key: 'date', label: 'When' },
-						{ key: 'status', label: 'Status', type: 'select', options: statuses },
-						{ key: 'stamp', label: 'Stamp', hint: 'Inked on the ticket when done, e.g. Passed.' },
-						{ key: 'note', label: 'Note', wide: true }
-					]}
-				/>
-				<h2 class="mt-10 mb-3 text-[1.1rem] font-medium text-ink">Study rules</h2>
-				<ListEditor bind:items={content.cfa.habits} blank={() => ''} noun="rule" />
 			{:else if tab === 'notes'}
 				<h1 class="text-[1.6rem] font-medium tracking-[-0.02em] text-ink">Money notes</h1>
 				<p class="mt-1 mb-7 text-soft">The principles, plus the line that keeps compliance happy.</p>
@@ -238,18 +209,18 @@
 					<Field field={{ key: 'disclaimer', label: 'Disclaimer', type: 'textarea' }} bind:value={content.disclaimer} />
 				</div>
 			{:else if tab === 'side'}
-				<h1 class="text-[1.6rem] font-medium tracking-[-0.02em] text-ink">On the side</h1>
-				<p class="mt-1 mb-7 text-soft">Products, talks, consulting.</p>
+				<h1 class="text-[1.6rem] font-medium tracking-[-0.02em] text-ink">Stuff I’ve said</h1>
+				<p class="mt-1 mb-7 text-soft">
+					Tweets to feature on the home page. Paste what the tweet says and the link to it on X.
+				</p>
 				<ListEditor
-					bind:items={content.projects}
-					noun="item"
-					title={(p) => p.title}
-					blank={() => ({ title: '', meta: '', description: '', url: '' })}
+					bind:items={content.said}
+					noun="tweet"
+					title={(t) => t.text || t.url}
+					blank={() => ({ text: '', url: '' })}
 					fields={[
-						{ key: 'title', label: 'Title' },
-						{ key: 'meta', label: 'Kind', hint: 'e.g. Panel, Digital product' },
-						{ key: 'url', label: 'Link', type: 'url', wide: true },
-						{ key: 'description', label: 'Description', type: 'textarea' }
+						{ key: 'text', label: 'What it says', type: 'textarea' },
+						{ key: 'url', label: 'Link to the post on X', type: 'url', wide: true }
 					]}
 				/>
 			{:else}

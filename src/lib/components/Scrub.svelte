@@ -94,6 +94,13 @@
 		background-position: 0 100%;
 		transition: background-color 150ms ease;
 	}
+	.scrub::after {
+		content: '↔';
+		margin-left: 0.2em;
+		font-size: 0.78em;
+		font-weight: 400;
+		opacity: 0.7;
+	}
 	/* a taller invisible target so a thumb can catch it */
 	.scrub::before {
 		content: '';
