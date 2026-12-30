@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { endSession } from '#lib/server/auth.ts';
+import { checkPassword, endSession, setPassword } from '#lib/server/auth.ts';
 import { createPost, readContent, writeContent } from '#lib/server/content.ts';
 import { saveMedia, UploadError } from '#lib/server/storage.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -44,6 +44,23 @@ export const actions: Actions = {
 			if (error instanceof UploadError) return fail(400, { message: error.message });
 			return fail(500, { message: 'Upload failed.' });
 		}
+	},
+
+	password: async ({ request }) => {
+		const form = await request.formData();
+		const current = String(form.get('current') ?? '');
+		const next = String(form.get('next') ?? '');
+		if (!checkPassword(current)) return fail(400, { message: 'Your current password is not right.' });
+		if (next.length < 10) return fail(400, { message: 'Make the new one at least 10 characters.' });
+		if (next !== String(form.get('confirm') ?? '')) {
+			return fail(400, { message: 'The two new passwords do not match.' });
+		}
+		try {
+			setPassword(next);
+		} catch {
+			return fail(500, { message: 'Could not save the new password.' });
+		}
+		return { changed: true };
 	},
 
 	newPost: async () => {

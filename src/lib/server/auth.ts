@@ -1,4 +1,6 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import type { Cookies } from '@sveltejs/kit';
 import { dev } from '$app/env';
 import { env } from './env';
@@ -20,11 +22,38 @@ function safeEqual(a: string, b: string): boolean {
 	return x.length === y.length && timingSafeEqual(x, y);
 }
 
+// A password chosen in the admin is kept here as a salted scrypt hash, never in plain text.
+// When this file exists it replaces ADMIN_PASSWORD from the environment.
+const authFile = () => path.resolve(env('DATA_DIR') || 'data', 'auth.json');
+
+function stored(): { salt: string; hash: string } | null {
+	try {
+		const data = JSON.parse(readFileSync(authFile(), 'utf8'));
+		return typeof data.salt === 'string' && typeof data.hash === 'string' ? data : null;
+	} catch {
+		return null;
+	}
+}
+
+const derive = (password: string, salt: string) =>
+	scryptSync(password, Buffer.from(salt, 'hex'), 64).toString('hex');
+
 export function adminConfigured(): boolean {
-	return Boolean(env('ADMIN_PASSWORD'));
+	return existsSync(authFile()) || Boolean(env('ADMIN_PASSWORD'));
+}
+
+export function setPassword(next: string): void {
+	const salt = randomBytes(16).toString('hex');
+	const file = authFile();
+	mkdirSync(path.dirname(file), { recursive: true });
+	writeFileSync(`${file}.tmp`, JSON.stringify({ salt, hash: derive(next, salt) }), { mode: 0o600 });
+	renameSync(`${file}.tmp`, file);
 }
 
 export function checkPassword(candidate: string): boolean {
+	const saved = stored();
+	if (saved) return safeEqual(derive(candidate, saved.salt), saved.hash);
+
 	const expected = env('ADMIN_PASSWORD');
 	if (!expected) return false;
 	// compare digests so length differences do not leak

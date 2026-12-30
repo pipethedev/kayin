@@ -38,6 +38,21 @@
 		}
 	}
 
+	let pw = $state({ busy: false, ok: true, message: '' });
+
+	async function changePassword(event: SubmitEvent) {
+		event.preventDefault();
+		const form = event.currentTarget as HTMLFormElement;
+		pw = { busy: true, ok: true, message: '' };
+		try {
+			await callAction('password', new FormData(form));
+			form.reset();
+			pw = { busy: false, ok: true, message: 'Password changed. Use the new one next time you sign in.' };
+		} catch (e) {
+			pw = { busy: false, ok: false, message: e instanceof Error ? e.message : 'Could not change it.' };
+		}
+	}
+
 	function onkeydown(event: KeyboardEvent) {
 		if ((event.metaKey || event.ctrlKey) && event.key === 's') {
 			event.preventDefault();
@@ -56,7 +71,8 @@
 		{ id: 'notes', label: 'Money notes' },
 		{ id: 'side', label: 'Stuff I’ve said' },
 		{ id: 'pages', label: 'About & contact' },
-		{ id: 'links', label: 'Links' }
+		{ id: 'links', label: 'Links' },
+		{ id: 'password', label: 'Password' }
 	] as const;
 
 	let tab = $state<(typeof sections)[number]['id']>('writing');
@@ -223,6 +239,22 @@
 						{ key: 'url', label: 'Link to the post on X', type: 'url', wide: true }
 					]}
 				/>
+			{:else if tab === 'password'}
+				<h1 class="text-[1.6rem] font-medium tracking-[-0.02em] text-ink">Password</h1>
+				<p class="mt-1 mb-7 text-soft">Change the password you sign in with. At least 10 characters.</p>
+				<!-- 16px inputs so iOS does not zoom the page on focus -->
+				<form class="grid max-w-[24rem] gap-4" onsubmit={changePassword}>
+					{#each [['current', 'Current password', 'current-password'], ['next', 'New password', 'new-password'], ['confirm', 'New password, again', 'new-password']] as [name, label, hint] (name)}
+						<label class="block">
+							<span class="mb-1.5 block text-sm text-soft">{label}</span>
+							<input type="password" {name} required autocomplete={hint as "current-password" | "new-password"} class="h-11 w-full rounded-xl border border-line bg-sheet px-3.5 text-base text-ink outline-none focus:border-ink" />
+						</label>
+					{/each}
+					<p class="min-h-5 text-sm" class:text-stamp={!pw.ok} aria-live="polite">{pw.message}</p>
+					<button disabled={pw.busy} class="press h-11 justify-self-start rounded-full bg-ink px-5 font-medium text-paper disabled:opacity-50">
+						{pw.busy ? 'Saving…' : 'Change password'}
+					</button>
+				</form>
 			{:else}
 				<h1 class="text-[1.6rem] font-medium tracking-[-0.02em] text-ink">Links</h1>
 				<p class="mt-1 mb-7 text-soft">Shown beside “Say hello” and in the contact section.</p>

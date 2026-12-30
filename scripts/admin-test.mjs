@@ -128,6 +128,40 @@ await page.screenshot({ path: `${shots}/admin-mobile.png` });
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 ok('no horizontal overflow on mobile admin', overflow <= 0);
 
+// password: change it, sign in with the new one, then put the original back
+const fresh = `fresh-${Date.now()}-pw`;
+const change = async (current, next) => {
+	await page.setViewportSize({ width: 1280, height: 860 });
+	await page.click('nav button:has-text("Password")');
+	await page.fill('input[name=current]', current);
+	await page.fill('input[name=next]', next);
+	await page.fill('input[name=confirm]', next);
+	await page.click('button:has-text("Change password")');
+};
+await change('not-the-password', fresh);
+await page.waitForSelector('text=current password is not right');
+ok('password change needs the current password', true);
+await change(password, 'short');
+await page.waitForSelector('text=at least 10 characters');
+ok('short passwords are refused', true);
+await change(password, fresh);
+await page.waitForSelector('text=Password changed');
+await page.click('button:has-text("Sign out")');
+await page.waitForURL(`${base}/admin/login`);
+await page.waitForLoadState('networkidle');
+await page.fill('input[name=password]', password);
+await page.click('button:has-text("Sign in")');
+await page.waitForSelector('text=not right');
+ok('the old password stops working', true);
+await page.fill('input[name=password]', fresh);
+await page.click('button:has-text("Sign in")');
+await page.waitForURL(`${base}/admin`);
+await page.waitForLoadState('networkidle');
+ok('the new password signs in', true);
+ok('the password is stored hashed, not in plain text', !readFileSync('data/auth.json', 'utf8').includes(fresh));
+await change(fresh, password);
+await page.waitForSelector('text=Password changed');
+
 await page.click('button:has-text("Sign out")');
 await page.waitForURL(`${base}/admin/login`);
 await page.goto(`${base}/admin`);
