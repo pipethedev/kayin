@@ -1,0 +1,20 @@
+#:schema https://brimble.io/schema/brimble.json
+# Only this site. Other projects in the workspace are deliberately not described here.
+
+[services.kayin]
+type = "web"
+region = "eu-central"
+
+[services.kayin.build]
+install = "npm install"
+command = "npm run build"
+
+[services.kayin.deploy]
+start = "node build"
+port = 8000
+auto_deploy = true
+
+# Posts, uploaded images and a changed admin password live here and survive deploys.
+[services.kayin.volume]
+path = "/data"
+size = "10gb"
