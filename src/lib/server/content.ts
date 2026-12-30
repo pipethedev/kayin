@@ -4,7 +4,8 @@ import path from 'node:path';
 import { defaultContent } from '../content/default';
 import type { Content, Post } from '../content/types';
 
-const FILE = path.resolve('data/content.json');
+// DATA_DIR points at persistent storage in production; ./data locally
+const FILE = path.resolve(process.env.DATA_DIR || 'data', 'content.json');
 
 function isObject(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v);

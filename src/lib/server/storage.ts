@@ -10,7 +10,7 @@ import path from 'node:path';
  * files live: content only ever stores the URL this returns.
  */
 
-const DIR = path.resolve('data/uploads');
+const DIR = path.resolve(process.env.DATA_DIR || 'data', 'uploads');
 const MAX_BYTES = 8 * 1024 * 1024;
 
 const TYPES: Record<string, string> = {
