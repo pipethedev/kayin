@@ -2,17 +2,19 @@
 	import { page } from '$app/state';
 
 	interface Props {
+		/** The browser tab's title. */
 		title: string;
+		/** The headline a shared link shows, when it should differ from the tab's title. */
+		heading?: string;
 		description: string;
 		/** Path or full address of the picture a shared link shows. */
 		image?: string;
-		/** Set on the site's own card, whose size is known. */
 		type?: 'website' | 'article';
 		/** YYYY-MM-DD, for articles. */
 		published?: string;
 	}
 
-	let { title, description, image = '/og.jpg', type = 'website', published }: Props = $props();
+	let { title, heading, description, image = '/og.jpg', type = 'website', published }: Props = $props();
 
 	const site = $derived(page.data.content?.profile?.name ?? '');
 	// one address per page, whichever of the site's domains it was opened on
@@ -40,11 +42,11 @@
 
 	<meta property="og:site_name" content={site} />
 	<meta property="og:type" content={type} />
-	<meta property="og:title" content={title} />
+	<meta property="og:title" content={heading ?? title} />
 	<meta property="og:description" content={summary} />
 	<meta property="og:url" content={url} />
 	<meta property="og:image" content={picture} />
-	<meta property="og:image:alt" content={title} />
+	<meta property="og:image:alt" content={heading ?? title} />
 	{#if sized}
 		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
@@ -56,10 +58,10 @@
 	{/if}
 
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={title} />
+	<meta name="twitter:title" content={heading ?? title} />
 	<meta name="twitter:description" content={summary} />
 	<meta name="twitter:image" content={picture} />
-	<meta name="twitter:image:alt" content={title} />
+	<meta name="twitter:image:alt" content={heading ?? title} />
 	{#if handle}
 		<meta name="twitter:site" content={handle} />
 		<meta name="twitter:creator" content={handle} />

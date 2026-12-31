@@ -32,6 +32,7 @@
 
 <Seo
 	title="{post.title} · {data.content.profile.name}"
+	heading={post.title}
 	description={post.excerpt || post.title}
 	image={post.share}
 	type="article"

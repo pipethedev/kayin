@@ -14,7 +14,8 @@
 	let { data }: PageProps = $props();
 	const content = $derived(data.content);
 	const plain = $derived(content.profile.tagline.replace(/[*_]/g, ''));
-	const description = $derived(content.profile.intro[0] ?? plain);
+	// her headline first, then the opening line of her intro
+	const description = $derived([plain, content.profile.intro[0] ?? ''].join(' '));
 
 	// sunset, left to right
 	const teal = 'var(--crayon-blue)';
