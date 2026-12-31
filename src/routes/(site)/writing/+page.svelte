@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import PageHead from '#lib/components/PageHead.svelte';
 	import PostList from '#lib/components/PostList.svelte';
 	import type { PageProps } from './$types';
@@ -16,10 +17,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Writing · {data.content.profile.name}</title>
-	<meta name="description" content={data.content.writing.intro} />
-</svelte:head>
+<Seo title="Writing · {data.content.profile.name}" description={data.content.writing.intro} />
 
 <main class="mx-auto w-full max-w-[72rem] px-6">
 	<PageHead title="Writing" note={data.content.writing.intro} color="var(--crayon-pink)" doodle="heart" />

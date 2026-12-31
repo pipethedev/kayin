@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { draggable } from '#lib/actions/draggable.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
 	import Doodle from '#lib/components/Doodle.svelte';
@@ -16,10 +17,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>About · {data.content.profile.name}</title>
-	<meta name="description" content={about.note} />
-</svelte:head>
+<Seo title="About · {data.content.profile.name}" description={about.note} />
 
 <main class="mx-auto w-full max-w-[72rem] px-6 pb-10">
 	<PageHead title="About" color="var(--crayon-green)" doodle="spiral" />

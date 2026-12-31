@@ -44,6 +44,8 @@ export interface Post {
 	/** YYYY-MM-DD */
 	date: string;
 	excerpt: string;
+	/** Featured image for link previews. Blank means: use the first photo in the article. */
+	image: string;
 	/** Markdown */
 	body: string;
 	status: PostStatus;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { reveal } from '#lib/actions/reveal.ts';
 	import PageHead from '#lib/components/PageHead.svelte';
 	import type { PageProps } from './$types';
@@ -21,10 +22,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Contact · {profile.name}</title>
-	<meta name="description" content={data.content.contact.note} />
-</svelte:head>
+<Seo title="Contact · {profile.name}" description={data.content.contact.note} />
 
 <main class="mx-auto w-full max-w-[72rem] px-6 pb-10">
 	<PageHead title="Say hello" note={data.content.contact.note} color="var(--crayon-orange)" doodle="heart" />

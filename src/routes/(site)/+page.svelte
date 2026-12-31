@@ -5,6 +5,7 @@
 	import Money from '#lib/components/Money.svelte';
 	import Proofs from '#lib/components/Proofs.svelte';
 	import Route from '#lib/components/Route.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Said from '#lib/components/Said.svelte';
 	import PostList from '#lib/components/PostList.svelte';
@@ -22,13 +23,7 @@
 	const red = 'var(--crayon-red)';
 </script>
 
-<svelte:head>
-	<title>{content.profile.name}</title>
-	<meta name="description" content={description} />
-	<meta property="og:title" content={content.profile.name} />
-	<meta property="og:description" content={plain} />
-	<meta property="og:type" content="website" />
-</svelte:head>
+<Seo title={content.profile.name} {description} />
 
 	<main class="space-y-14 sm:space-y-16">
 		<Hero profile={content.profile} links={content.links} notes={content.deskNotes} />

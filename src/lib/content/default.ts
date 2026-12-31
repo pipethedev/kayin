@@ -78,6 +78,7 @@ export const defaultContent: Content = {
 				excerpt:
 					'No four-hour study days. A plan, a calculator app, and a lot of sticky notes.',
 				status: 'published',
+				image: '',
 				body: `I did not study four hours a day. I want to say that first, because every guide I read told me I had to.
 
 What I had was a full-time job in Lagos, a commute, and a lunch break. So I built the plan around those.
@@ -104,6 +105,7 @@ That is the whole method. It is not clever, and it worked.`
 				date: '2026-10-02',
 				excerpt: 'Beta is what the market hands you. Alpha is what you earn on top. One of them is much harder.',
 				status: 'published',
+				image: '',
 				body: `**Beta** is the return you get for simply showing up: you buy the market, and you get what the market gives.
 
 **Alpha** is whatever you earn above that. It only exists if you deliberately do something different from the market, and turn out to be right.
@@ -127,6 +129,7 @@ None of this is investment advice. Understand your exposures and decide for your
 				date: '2026-08-21',
 				excerpt: 'Time does more of the work than timing. The maths is almost unfair.',
 				status: 'published',
+				image: '',
 				body: `Here is a sum I think about a lot.
 
 Put away ₦50,000 a month from age 25 to 60 at 15% a year and you end with roughly ₦734 million. Wait until 35 and you end with about ₦162 million.

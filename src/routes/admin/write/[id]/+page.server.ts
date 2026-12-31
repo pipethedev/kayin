@@ -28,6 +28,7 @@ export const actions: Actions = {
 				slug: text(form, 'slug').trim(),
 				date: text(form, 'date'),
 				excerpt: text(form, 'excerpt').trim(),
+				image: text(form, 'image'),
 				body: text(form, 'body'),
 				status
 			});

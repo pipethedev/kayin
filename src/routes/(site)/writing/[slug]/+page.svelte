@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { reveal } from '#lib/actions/reveal.ts';
+	import Seo from '#lib/components/Seo.svelte';
 	import Doodle from '#lib/components/Doodle.svelte';
 	import type { PageProps } from './$types';
 
@@ -29,13 +30,13 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{post.title} · {data.content.profile.name}</title>
-	<meta name="description" content={post.excerpt} />
-	<meta property="og:title" content={post.title} />
-	<meta property="og:description" content={post.excerpt} />
-	<meta property="og:type" content="article" />
-</svelte:head>
+<Seo
+	title="{post.title} · {data.content.profile.name}"
+	description={post.excerpt || post.title}
+	image={post.share}
+	type="article"
+	published={post.date}
+/>
 
 <div class="reading" aria-hidden="true"><span style="transform:scaleX({progress})"></span></div>
 

@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { defaultContent } from '../content/default';
+import { cleanImage } from './share.ts';
 import type { Content, Post } from '../content/types';
 
 // DATA_DIR points at persistent storage in production; ./data locally
@@ -72,6 +73,7 @@ export function sanitize(input: unknown): Content {
 		ids.add(post.id);
 		if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) post.date = new Date().toISOString().slice(0, 10);
 		if (post.status !== 'published') post.status = 'draft';
+		post.image = cleanImage(post.image);
 
 		// A draft's address stays open (blank) unless one was typed, so it can follow the
 		// title while it is being written. It is fixed the moment the post is published.
@@ -115,6 +117,7 @@ export async function createPost(): Promise<string> {
 		slug: '',
 		date: new Date().toISOString().slice(0, 10),
 		excerpt: '',
+		image: '',
 		body: '',
 		status: 'draft'
 	};

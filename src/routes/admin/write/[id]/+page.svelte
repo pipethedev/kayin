@@ -28,7 +28,7 @@
 		try {
 			const body = new FormData();
 			const draft = { ...post, status: next ?? post.status };
-			for (const key of ['title', 'slug', 'date', 'excerpt', 'body', 'status'] as const) {
+			for (const key of ['title', 'slug', 'date', 'excerpt', 'image', 'body', 'status'] as const) {
 				body.set(key, draft[key]);
 			}
 			const result = await callAction<{ post: Post }>('save', body, path);
@@ -122,6 +122,36 @@
 			message = e instanceof Error ? e.message : 'Upload failed.';
 		} finally {
 			uploading = false;
+			input.value = '';
+		}
+	}
+
+	// ---- the picture a shared link shows: her pick, else the first photo in the article
+	const firstPhoto = $derived(/!\[[^\]]*\]\(\s*<?([^\s)>]+)/.exec(post.body)?.[1] ?? '');
+	const shareSrc = $derived(post.image || firstPhoto || '/og.jpg');
+	const shareNote = $derived(
+		post.image
+			? 'Using your featured image.'
+			: firstPhoto
+				? 'No featured image, so the first photo in the article is used.'
+				: 'No photos yet, so the site’s own card is used.'
+	);
+
+	let featuring = $state(false);
+	async function feature(event: Event) {
+		const input = event.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		if (!file) return;
+		featuring = true;
+		try {
+			const body = new FormData();
+			body.set('file', file);
+			post.image = (await callAction<{ url: string }>('upload', body, path)).url;
+		} catch (e) {
+			phase = 'error';
+			message = e instanceof Error ? e.message : 'Upload failed.';
+		} finally {
+			featuring = false;
 			input.value = '';
 		}
 	}
@@ -261,7 +291,40 @@
 			class="body mt-3 w-full resize-none bg-transparent text-[1.08rem] leading-[1.75] text-ink outline-none placeholder:text-muted/70"
 		></textarea>
 
-		<details class="mt-10 rounded-2xl border border-line bg-sheet/60 px-5 py-4">
+		<section class="mt-10 rounded-2xl border border-line bg-sheet/60 px-5 py-5" aria-labelledby="share-title">
+			<h2 id="share-title" class="text-sm font-medium text-ink">When you share the link</h2>
+			<p class="mt-1 text-sm text-soft">This is roughly what WhatsApp, X and LinkedIn will show.</p>
+
+			<div class="mt-4 grid items-start gap-5 sm:grid-cols-[minmax(0,19rem)_1fr]">
+				<div class="card">
+					<img src={shareSrc} alt="" class="shot" />
+					<div class="px-3.5 py-3">
+						<p class="truncate text-[0.72rem] tracking-wide text-muted uppercase">oyinkanbadejo.com</p>
+						<p class="mt-0.5 line-clamp-2 text-[0.95rem] leading-snug font-semibold text-ink">{post.title || 'Untitled'}</p>
+						{#if post.excerpt}<p class="mt-0.5 line-clamp-2 text-[0.82rem] leading-snug text-soft">{post.excerpt}</p>{/if}
+					</div>
+				</div>
+
+				<div>
+					<p class="text-sm text-body" aria-live="polite">{shareNote}</p>
+					<div class="mt-3 flex flex-wrap items-center gap-2">
+						<label class="ghost press pick" class:busy={featuring}>
+							{featuring ? 'Uploading…' : post.image ? 'Change featured image' : 'Upload featured image'}
+							<input type="file" accept="image/*" class="sr-only" onchange={feature} disabled={featuring} />
+						</label>
+						{#if post.image}
+							<button type="button" class="px-2 text-sm text-soft hover:text-ink" onclick={() => (post.image = '')}>Remove</button>
+						{/if}
+					</div>
+					<p class="mt-3 text-xs leading-relaxed text-muted">
+						Optional. Wide photos work best; it is cropped to fit. Apps remember a preview for a while, so a changed
+						image can take time to show on a link you already shared.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<details class="mt-4 rounded-2xl border border-line bg-sheet/60 px-5 py-4">
 			<summary class="cursor-pointer text-sm font-medium text-ink">Date and address</summary>
 			<div class="mt-4 grid gap-4 sm:grid-cols-2">
 				<label class="block">
@@ -335,6 +398,28 @@
 	}
 	.solid:disabled {
 		opacity: 0.4;
+	}
+
+	.card {
+		overflow: hidden;
+		border-radius: 0.9rem;
+		border: 1px solid var(--color-line);
+		background: var(--color-card);
+	}
+	.shot {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1200 / 630;
+		object-fit: cover;
+		background: rgb(var(--ink-rgb) / 0.06);
+	}
+	.pick {
+		display: inline-grid;
+		place-items: center;
+		cursor: pointer;
+	}
+	.pick.busy {
+		opacity: 0.6;
 	}
 
 	.tool {
