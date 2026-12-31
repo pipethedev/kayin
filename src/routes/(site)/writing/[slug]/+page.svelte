@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { reveal } from '#lib/actions/reveal.ts';
+	import Lightbox from '#lib/components/Lightbox.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Doodle from '#lib/components/Doodle.svelte';
 	import type { PageProps } from './$types';
@@ -59,7 +60,12 @@
 		</header>
 
 		<!-- the post body is Markdown, rendered and cleaned on the server -->
-		<div use:reveal={120} class="prose mt-10">{@html post.html}</div>
+		<!-- keyed, so the photos are found again when moving from one post to the next -->
+		{#key post.html}
+			<Lightbox>
+				<div use:reveal={120} class="prose mt-10">{@html post.html}</div>
+			</Lightbox>
+		{/key}
 
 		<p class="mt-12 flex items-center gap-3 font-hand text-[1.25rem] text-body">
 			<Doodle name="dog" color="var(--crayon-orange)" size={2.6} rotate={-6} />
